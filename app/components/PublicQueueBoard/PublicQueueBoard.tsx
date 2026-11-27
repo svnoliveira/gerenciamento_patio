@@ -38,7 +38,7 @@ export function PublicQueueBoard() {
 
   const fetchEntries = useCallback(async (areaId: number) => {
     const res = await clientApiFetch(
-      `/queue-entries/?area=${areaId}&status=ON_YARD&ordering=queue_order&page_size=100`,
+      `/queue-entries/?area=${areaId}&status=ON_YARD&ordering=queue_order&page_size=100&live=true`,
     );
     const entries = res.ok ? (await res.json()).results : [];
     setBoard((prev) => ({ ...prev, entries, loading: false }));
